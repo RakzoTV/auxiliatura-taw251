@@ -3,19 +3,21 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ProductoModule } from './producto/producto.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CarroModule } from './carro/carro.module';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
-      type: 'postgres',
+      type: 'mysql',
       host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: '123456',
+      port: 3306,
+      username: 'root',
+      password: '',
       database: 'auxiliatura',
       autoLoadEntities: true,
       synchronize: true,
     }),
-    ProductoModule],
+    ProductoModule,
+    CarroModule],
   controllers: [AppController],
   providers: [AppService],
 })
