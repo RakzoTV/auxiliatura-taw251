@@ -3,20 +3,33 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { ProductoModule } from './producto/producto.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { CanchaModule } from './cancha/cancha.module';
+import { PersonaModule } from './persona/persona.module';
+import { UsuarioModule } from './usuario/usuario.module';
+import { ReservaModule } from './reserva/reserva.module';
+import { DisciplinaModule } from './disciplina/disciplina.module';
+import { TieneModule } from './tiene/tiene.module';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
-      type: 'postgres',
-      host: 'localhost',
-      port: 5432,
-      username: 'postgres',
-      password: '123456',
-      database: 'auxiliatura',
-      autoLoadEntities: true,
-      synchronize: true,
-    }),
-    ProductoModule],
+    type: 'postgres',
+    host: 'localhost',
+    port: 5432,
+    username: 'postgres',
+    password: '123456',
+    database: 'auxiliatura',
+    autoLoadEntities: true,
+    synchronize: true,
+    //dropSchema: true
+  }),
+    ProductoModule,
+    CanchaModule,
+    PersonaModule,
+    UsuarioModule,
+    ReservaModule,
+    DisciplinaModule,
+    TieneModule],
   controllers: [AppController],
   providers: [AppService],
 })
-export class AppModule {}
+export class AppModule { }
