@@ -31,7 +31,7 @@ export class ProductoService {
   }
 
   async obtenerProductos() : Promise<Producto[]> {
-    return await this.productoRepository.find();
+    return await this.productoRepository.find({relations: ['categoria']});
   }
 
   findOne(id: number) {

@@ -9,6 +9,7 @@ import { UsuarioModule } from './usuario/usuario.module';
 import { ReservaModule } from './reserva/reserva.module';
 import { DisciplinaModule } from './disciplina/disciplina.module';
 import { TieneModule } from './tiene/tiene.module';
+import { CategoriaModule } from './categoria/categoria.module';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -28,7 +29,8 @@ import { TieneModule } from './tiene/tiene.module';
     UsuarioModule,
     ReservaModule,
     DisciplinaModule,
-    TieneModule],
+    TieneModule,
+    CategoriaModule],
   controllers: [AppController],
   providers: [AppService],
 })

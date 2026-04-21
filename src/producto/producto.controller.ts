@@ -2,6 +2,7 @@ import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/commo
 import { ProductoService } from './producto.service';
 import { CreateProductoDto } from './dto/create-producto.dto';
 import { UpdateProductoDto } from './dto/update-producto.dto';
+import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 
 @Controller('producto')
 export class ProductoController {
@@ -12,6 +13,9 @@ export class ProductoController {
     return this.productoService.create(createProductoDto);
   }
 
+  @ApiOperation({ summary: 'Obtener todos los usuarios' })
+  @ApiResponse({ status: 200, description: 'Lista de usuarios' })
+  @ApiBody({ type: CreateProductoDto})
   @Get()
   findAll() {
     return this.productoService.obtenerProductos();
