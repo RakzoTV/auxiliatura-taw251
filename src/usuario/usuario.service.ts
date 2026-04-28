@@ -12,10 +12,11 @@ export class UsuarioService {
   constructor(
     @InjectRepository(Usuario)
     private readonly usuarioRepo: Repository<Usuario>,
-    @InjectRepository(Persona)
-    private readonly personaRepo: Repository<Persona>
+    //@InjectRepository(Persona)
+    //private readonly personaRepo: Repository<Persona>
   ){}
   async create(createUsuarioDto: CreateUsuarioDto) {
+    /*
     const persona = await this.personaRepo.findOne({where: {idPersona: createUsuarioDto.idPersona}});
     if(!persona) throw new NotFoundException("Persona no encontrada");
 
@@ -24,13 +25,21 @@ export class UsuarioService {
         ...createUsuarioDto,
         idUsuario: createUsuarioDto.idPersona
       }
-    )
+    )*/
 
+      const usuario = await this.usuarioRepo.create(createUsuarioDto);
     return await this.usuarioRepo.save(usuario);
   }
 
   async findAll() {
-    return await this.usuarioRepo.find({relations: ["persona"]});
+
+    //return await this.usuarioRepo.find({relations: ["persona"]});
+    return await this.usuarioRepo.find({});
+
+  }
+
+  async fimdOneByEmail(email: string) {
+    return await this.usuarioRepo.findOneBy({email: email})
   }
 
   findOne(id: number) {

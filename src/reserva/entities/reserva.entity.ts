@@ -12,8 +12,9 @@ export class Reserva {
     @Column()
     fecha: Date;
 
+    /*
     @ManyToOne(() => Usuario, (usuario) => usuario.reserva)
     @JoinColumn({ name: "idUsuario" })
-    usuario: Usuario;
+    usuario: Usuario;*/
 
 }

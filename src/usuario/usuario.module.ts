@@ -9,5 +9,6 @@ import { Persona } from 'src/persona/entities/persona.entity';
   imports: [TypeOrmModule.forFeature([Usuario, Persona])],
   controllers: [UsuarioController],
   providers: [UsuarioService],
+  exports: [UsuarioService]
 })
 export class UsuarioModule {}

@@ -1,21 +1,29 @@
 
 import { Persona } from "src/persona/entities/persona.entity";
 import { Reserva } from "src/reserva/entities/reserva.entity";
-import { Column, Entity, JoinColumn, OneToMany, OneToOne, PrimaryColumn } from "typeorm";
+import { Column, Entity, JoinColumn, OneToMany, OneToOne, PrimaryColumn, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity()
 export class Usuario {
     
-    @PrimaryColumn()
+    @PrimaryGeneratedColumn()
     idUsuario: number;
 
     @Column()
     user: string;
 
+    @Column()
+    email: string;
+
+    @Column()
+    password: string;
+
+    /*
     @OneToOne(() => Persona, (persona) => persona.usuario)
     @JoinColumn({name: "idUsuario"})
     persona: Persona;
 
     @OneToMany(() => Reserva, (reserva) => reserva.usuario, { onDelete: "CASCADE"})
     reserva: Reserva[];
+    */
 }

@@ -9,7 +9,8 @@ export class Persona {
     @Column()
     nombre: string;
 
+    /*
     @OneToOne(() => Usuario, (usuario) => usuario.persona, {onDelete: "CASCADE"})
-    usuario: Usuario;
+    usuario: Usuario;*/
 
 }
