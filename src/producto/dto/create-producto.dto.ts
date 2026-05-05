@@ -1,5 +1,5 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsNumber, IsString, MaxLength, MinLength } from "class-validator";
+import { IsBoolean, IsNumber, IsString, MaxLength, MinLength } from "class-validator";
 import { IsNull } from "typeorm";
 
 export class CreateProductoDto {
@@ -13,4 +13,12 @@ export class CreateProductoDto {
     @ApiProperty()
     @IsNumber()
     precio: number;
+
+    @ApiProperty()
+    @IsNumber()
+    stock: number;
+
+    @ApiProperty()
+    @IsBoolean()
+    activo: boolean;
 }

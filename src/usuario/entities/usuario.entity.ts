@@ -1,4 +1,5 @@
 
+import { Carrito } from "src/carrito/entities/carrito.entity";
 import { Persona } from "src/persona/entities/persona.entity";
 import { Reserva } from "src/reserva/entities/reserva.entity";
 import { Column, Entity, JoinColumn, OneToMany, OneToOne, PrimaryColumn, PrimaryGeneratedColumn } from "typeorm";
@@ -17,6 +18,9 @@ export class Usuario {
 
     @Column()
     password: string;
+
+    @OneToMany(() => Carrito, (carrito) => carrito.usuario)
+    carritos: Carrito[];
 
     /*
     @OneToOne(() => Persona, (persona) => persona.usuario)

@@ -14,7 +14,7 @@ export class UsuarioController {
   }
 
   @Get()
-  @UseGuards(AuthGuard)
+  //@UseGuards(AuthGuard)
   findAll() {
     return this.usuarioService.findAll();
   }

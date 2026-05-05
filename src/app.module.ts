@@ -11,6 +11,8 @@ import { DisciplinaModule } from './disciplina/disciplina.module';
 import { TieneModule } from './tiene/tiene.module';
 import { CategoriaModule } from './categoria/categoria.module';
 import { AuthModule } from './auth/auth.module';
+import { CarritoModule } from './carrito/carrito.module';
+import { CarritoProdModule } from './carrito_prod/carrito_prod.module';
 
 @Module({
   imports: [TypeOrmModule.forRoot({
@@ -32,7 +34,9 @@ import { AuthModule } from './auth/auth.module';
     DisciplinaModule,
     TieneModule,
     CategoriaModule,
-    AuthModule],
+    AuthModule,
+    CarritoModule,
+    CarritoProdModule],
   controllers: [AppController],
   providers: [AppService],
 })

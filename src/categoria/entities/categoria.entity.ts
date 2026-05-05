@@ -12,9 +12,9 @@ export class Categoria {
     @Column()
     nombre: string;
 
-    @ManyToOne(() => Producto, (producto) => producto.categoria)
-    @JoinColumn({ name: 'idProd'})
-    producto: Producto;
+    //@ManyToOne(() => Producto, (producto) => producto.categoria)
+    //@JoinColumn({ name: 'idProd'})
+    //producto: Producto;
 
     @CreateDateColumn()
     creadoEn: Date;
